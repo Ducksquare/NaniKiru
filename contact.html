@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="幫你穿搭｜輸入今日氣溫、目標日系風格與髮型意願，優先從你的個人衣櫃配對單品（缺件自動補齊推薦款），一鍵生成今日穿搭結果卡！">
+  <title>幫你穿搭｜今天穿什麼 日系穿搭決策官網</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 全站共用頂部導覽列 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="今天穿什麼 首頁">
+        <img
+          src="img/logo-mark.png"
+          alt="今天穿什麼手繪小衣架與蝴蝶結品牌標誌"
+          class="brand-logo-icon"
+          width="42"
+          height="42"
+        >
+        <span class="brand-text-group">
+          <span>今天穿什麼</span>
+          <span class="brand-sub">WHAT TO WEAR JP</span>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        id="hamburger-btn"
+        class="hamburger-btn"
+        aria-label="開啟或關閉主導覽選單"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="主要導覽列">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">首頁</a></li>
+          <li><a href="team.html" class="nav-link">你衣櫃有什麼</a></li>
+          <li><a href="services.html" class="nav-link">想要什麼風格</a></li>
+          <li><a href="contact.html" class="nav-link active" aria-current="page">幫你穿搭</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 頁面導覽標頭 -->
+    <section class="section-block" style="padding-bottom: 24px;" aria-labelledby="generator-page-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">STEP 03 · SMART OUTFIT GENERATOR</p>
+          <h1 id="generator-page-heading" class="section-title">今天幫你搭這套！</h1>
+          <p class="hero-desc" style="margin: 12px auto 0; text-align: center;">
+            選擇今日天氣氣溫、目標日系風格與髮型意願，系統將優先從你的衣櫃單品中配對，缺件時也會自動幫你補齊百搭推薦款！
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 智慧穿搭生成器主控區：當日條件控制面板 + 今日穿搭結果卡 -->
+    <section class="section-block" style="padding-top: 0;" aria-label="日系穿搭生成器與結果展示">
+      <div class="container">
+        <div class="hero-card" style="align-items: start; grid-template-columns: 1fr 1.15fr;">
+          <!-- 左側：當日條件控制面板 (Generator Controls Section) -->
+          <div class="generator-controls" aria-labelledby="controls-heading">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 20px; flex-wrap: wrap;">
+              <h2 id="controls-heading" class="step-title">🎛️ 設定今日穿搭條件</h2>
+              <span id="generator-wardrobe-status" class="badge-pill">衣櫃已選 0 件</span>
+            </div>
+
+            <!-- 1. 今日天氣氣溫（5 選 1 膠囊單選） -->
+            <div style="margin-bottom: 22px;">
+              <p class="step-number" style="display: inline-block; margin-bottom: 10px;">01 · 今日天氣氣溫</p>
+              <div class="hero-actions" role="radiogroup" aria-label="選擇今日天氣氣溫" id="temp-option-group" style="gap: 8px;">
+                <button type="button" class="btn btn-outline temp-option-btn" data-temp="hot" aria-pressed="false" style="padding: 8px 14px; font-size: 0.9rem;">
+                  ☀️ 炎熱（高於 28°C）
+                </button>
+                <button type="button" class="btn btn-primary temp-option-btn" data-temp="comfy" aria-pressed="true" style="padding: 8px 14px; font-size: 0.9rem;">
+                  🌤️ 舒適（20–27°C）
+                </button>
+                <button type="button" class="btn btn-outline temp-option-btn" data-temp="cool" aria-pressed="false" style="padding: 8px 14px; font-size: 0.9rem;">
+                  🍃 微涼（15–19°C）
+                </button>
+                <button type="button" class="btn btn-outline temp-option-btn" data-temp="cold" aria-pressed="false" style="padding: 8px 14px; font-size: 0.9rem;">
+                  ❄️ 寒冷（低於 15°C）
+                </button>
+                <button type="button" class="btn btn-outline temp-option-btn" data-temp="ignore" aria-pressed="false" style="padding: 8px 14px; font-size: 0.9rem;">
+                  ✨ 我不怕冷不怕熱，好看就好
+                </button>
+              </div>
+            </div>
+
+            <!-- 2. 目標日系風格（8 選 1 選擇器） -->
+            <div style="margin-bottom: 22px;">
+              <p class="step-number" style="display: inline-block; margin-bottom: 10px;">02 · 目標日系風格</p>
+              <div class="hero-actions" role="radiogroup" aria-label="選擇目標日系風格" id="style-option-group" style="gap: 8px;">
+                <button type="button" class="btn btn-primary style-option-btn" data-style="ojousama" aria-pressed="true" style="padding: 8px 14px; font-size: 0.9rem;">
+                  日系千金風
+                </button>
+                <button type="button" class="btn btn-outline style-option-btn" data-style="minimalist" aria-pressed="false" style="padding: 8px 14px; font-size: 0.9rem;">
+                  日系簡約
+                </button>
+                <button type="button" class="btn btn-outline style-option-btn" data-style="gyaru" aria-pressed="false" style="padding: 8px 14px; font-size: 0.9rem;">
+                  澀谷辣妹
+                </button>
+                <button type="button" class="btn btn-outline style-option-btn" data-style="vintage" aria-pressed="false" style="padding: 8px 14px; font-size: 0.9rem;">
+                  日系古著
+                </button>
+                <button type="button" class="btn btn-outline style-option-btn" data-style="jirai" aria-pressed="false" style="padding: 8px 14px; font-size: 0.9rem;">
+                  地雷系
+                </button>
+                <button type="button" class="btn btn-outline style-option-btn" data-style="sporty" aria-pressed="false" style="padding: 8px 14px; font-size: 0.9rem;">
+                  日系休閒運動
+                </button>
+                <button type="button" class="btn btn-outline style-option-btn" data-style="date" aria-pressed="false" style="padding: 8px 14px; font-size: 0.9rem;">
+                  日系約會穿搭
+                </button>
+                <button type="button" class="btn btn-outline style-option-btn" data-style="random" aria-pressed="false" style="padding: 8px 14px; font-size: 0.9rem;">
+                  🎲 隨機風格
+                </button>
+              </div>
+            </div>
+
+            <!-- 3. 今日髮型意願（4 選 1 膠囊單選） -->
+            <div style="margin-bottom: 26px;">
+              <p class="step-number" style="display: inline-block; margin-bottom: 10px;">03 · 今日髮型意願</p>
+              <div class="hero-actions" role="radiogroup" aria-label="選擇今日髮型意願" id="hair-intent-group" style="gap: 8px;">
+                <button type="button" class="btn btn-primary hair-intent-btn" data-intent="tie" aria-pressed="true" style="padding: 8px 14px; font-size: 0.9rem;">
+                  🎀 想綁頭髮
+                </button>
+                <button type="button" class="btn btn-outline hair-intent-btn" data-intent="down" aria-pressed="false" style="padding: 8px 14px; font-size: 0.9rem;">
+                  💁‍♀️ 放下來就好
+                </button>
+                <button type="button" class="btn btn-outline hair-intent-btn" data-intent="random" aria-pressed="false" style="padding: 8px 14px; font-size: 0.9rem;">
+                  🎲 交給隨機決定
+                </button>
+                <button type="button" class="btn btn-outline hair-intent-btn" data-intent="self" aria-pressed="false" style="padding: 8px 14px; font-size: 0.9rem;">
+                  ✨ 自己處理
+                </button>
+              </div>
+            </div>
+
+            <!-- 雙生成按鈕 -->
+            <div class="hero-actions" style="flex-direction: column; gap: 12px;">
+              <button type="button" id="generate-outfit-btn" class="btn btn-primary" style="width: 100%;">
+                ✨ 生成今日穿搭
+              </button>
+              <button type="button" id="full-random-outfit-btn" class="btn btn-secondary" style="width: 100%;">
+                🎲 全隨機懶人決定
+              </button>
+            </div>
+          </div>
+
+          <!-- 右側：今日穿搭結果卡 (Outfit Result Card Section) -->
+          <div class="inspiration-box" id="outfit-result-card" aria-live="polite" aria-labelledby="result-card-heading">
+            <div class="inspiration-topbar">
+              <div class="inspiration-style-info">
+                <span id="result-style-badge" class="badge-pill" style="background-color: var(--color-accent); color: #FFFFFF;">
+                  日系千金風 Ojou-sama
+                </span>
+                <span id="result-temp-badge" class="badge-pill" style="background-color: var(--color-secondary);">
+                  🌤️ 舒適 20–27°C
+                </span>
+              </div>
+              <button type="button" id="reroll-outfit-btn" class="btn btn-outline" style="padding: 8px 14px; font-size: 0.9rem;">
+                🔄 換一套
+              </button>
+            </div>
+
+            <h2 id="result-card-heading" class="step-title" style="margin-bottom: 12px;">
+              🎀 今日專屬穿搭提案卡
+            </h2>
+
+            <!-- 衣櫃缺件自動補齊提示橫幅 -->
+            <div
+              id="result-fallback-notice"
+              class="step-card"
+              style="background-color: #FFF4CC; padding: 12px 16px; margin-bottom: 18px; font-size: 0.9rem; font-weight: 700;"
+            >
+              💡 提示：你尚未在「你衣櫃有什麼」勾選單品，系統已自動為你搭配全站百搭推薦款！
+            </div>
+
+            <!-- 單品視覺拼貼區 (3–4 張手繪單品圖卡) -->
+            <div
+              id="result-items-grid"
+              class="steps-grid"
+              style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-bottom: 20px;"
+            >
+              <article class="mini-item-card" id="result-slot-top">
+                <span class="mini-item-part">上衣 TOP</span>
+                <img
+                  id="result-top-img"
+                  src="img/item-top-ribbon-blouse.png"
+                  alt="手繪日系米白色蝴蝶結雪紡襯衫插畫"
+                  class="mini-item-thumb"
+                  width="130"
+                  height="130"
+                >
+                <div class="mini-item-info">
+                  <h3 id="result-top-name" class="mini-item-name">蝴蝶結雪紡襯衫</h3>
+                  <span id="result-top-source" class="badge-pill" style="font-size: 0.72rem;">全站推薦補齊</span>
+                </div>
+              </article>
+
+              <article class="mini-item-card" id="result-slot-bottom">
+                <span class="mini-item-part">下身 BOTTOM</span>
+                <img
+                  id="result-btm-img"
+                  src="img/item-btm-pleated-mini.png"
+                  alt="手繪日系學院風高腰百褶短裙插畫"
+                  class="mini-item-thumb"
+                  width="130"
+                  height="130"
+                >
+                <div class="mini-item-info">
+                  <h3 id="result-btm-name" class="mini-item-name">格紋百褶短裙</h3>
+                  <span id="result-btm-source" class="badge-pill" style="font-size: 0.72rem;">全站推薦補齊</span>
+                </div>
+              </article>
+
+              <article class="mini-item-card" id="result-slot-outer" hidden>
+                <span class="mini-item-part">外套 OUTER</span>
+                <img
+                  id="result-out-img"
+                  src="img/item-out-tweed-jacket.png"
+                  alt="手繪日系千金風滾邊小香風粗花呢短外套插畫"
+                  class="mini-item-thumb"
+                  width="130"
+                  height="130"
+                >
+                <div class="mini-item-info">
+                  <h3 id="result-out-name" class="mini-item-name">小香風粗花呢外套</h3>
+                  <span id="result-out-source" class="badge-pill" style="font-size: 0.72rem;">全站推薦補齊</span>
+                </div>
+              </article>
+
+              <article class="mini-item-card" id="result-slot-acc">
+                <span class="mini-item-part">鞋包配件 ACC</span>
+                <img
+                  id="result-acc-img"
+                  src="img/item-acc-platform-maryjane.png"
+                  alt="手繪日系亮面厚底瑪莉珍皮鞋插畫"
+                  class="mini-item-thumb"
+                  width="130"
+                  height="130"
+                >
+                <div class="mini-item-info">
+                  <h3 id="result-acc-name" class="mini-item-name">厚底瑪莉珍鞋</h3>
+                  <span id="result-acc-source" class="badge-pill" style="font-size: 0.72rem;">全站推薦補齊</span>
+                </div>
+              </article>
+            </div>
+
+            <!-- 個人化髮型建議欄 -->
+            <div class="step-card" style="background-color: var(--bg-primary); padding: 16px; margin-bottom: 14px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                <span class="step-number">💇‍♀️ 個人化髮型建議</span>
+                <span id="result-hair-profile-tag" class="badge-pill">中長髮 × 深黑棕</span>
+              </div>
+              <p id="result-hair-advice" style="font-weight: 700; font-size: 0.96rem;">
+                建議綁成公主半紮髮並別上絲絨蝴蝶結髮夾，能完美呼應領口細節並修飾臉型輪廓。
+              </p>
+            </div>
+
+            <!-- 日系穿搭小提醒 (Styling Tip) -->
+            <div class="step-card" style="background-color: #E3F6F7; padding: 16px;">
+              <span class="step-number" style="background-color: var(--bg-card);">✨ 日系穿搭小提醒</span>
+              <p id="result-styling-tip" style="font-size: 0.94rem; font-weight: 500;">
+                將雪紡襯衫下擺紮進高腰百褶短裙中，搭配中筒白襪與瑪莉珍鞋，能立刻拉長腿部比例！
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 全站共用頁尾 -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">🎀 今天穿什麼｜WHAT TO WEAR JP</p>
+        <p class="footer-tagline">專為日系穿搭愛好者設計的一衣多穿決策手帳</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="頁尾快速導覽">
+        <a href="index.html">首頁</a>
+        <a href="team.html">你衣櫃有什麼</a>
+        <a href="services.html">想要什麼風格</a>
+        <a href="contact.html">幫你穿搭</a>
+      </nav>
+
+      <p class="footer-copy">© 2026 今天穿什麼 What To Wear JP. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="你衣櫃有什麼｜勾選你的日系上衣、下身、外套與鞋包配件，並設定常駐髮長與髮色，打造專屬的每日穿搭單品庫。">
+  <title>你衣櫃有什麼｜今天穿什麼 日系穿搭決策官網</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 全站共用頂部導覽列 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="今天穿什麼 首頁">
+        <img
+          src="img/logo-mark.png"
+          alt="今天穿什麼手繪小衣架與蝴蝶結品牌標誌"
+          class="brand-logo-icon"
+          width="42"
+          height="42"
+        >
+        <span class="brand-text-group">
+          <span>今天穿什麼</span>
+          <span class="brand-sub">WHAT TO WEAR JP</span>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        id="hamburger-btn"
+        class="hamburger-btn"
+        aria-label="開啟或關閉主導覽選單"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="主要導覽列">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">首頁</a></li>
+          <li><a href="team.html" class="nav-link active" aria-current="page">你衣櫃有什麼</a></li>
+          <li><a href="services.html" class="nav-link">想要什麼風格</a></li>
+          <li><a href="contact.html" class="nav-link">幫你穿搭</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 頁面導覽標頭與我的基本造型卡 (Hair Profile Section) -->
+    <section class="section-block" aria-labelledby="wardrobe-page-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">MY WARDROBE &amp; HAIR PROFILE</p>
+          <h1 id="wardrobe-page-heading" class="section-title">你衣櫃有什麼？</h1>
+          <p class="hero-desc" style="margin: 12px auto 0; text-align: center;">
+            先設定你的常駐髮型條件，再點選衣櫃裡擁有的單品卡片，系統會自動幫你記在瀏覽器裡！
+          </p>
+        </div>
+
+        <!-- 我的基本造型卡 -->
+        <div class="inspiration-box" aria-labelledby="hair-profile-heading">
+          <div class="inspiration-topbar">
+            <div class="inspiration-style-info">
+              <span class="badge-pill">💇‍♀️ 常駐造型檔案</span>
+              <h2 id="hair-profile-heading" class="step-title">設定你的基本髮長與髮色</h2>
+            </div>
+            <span id="hair-save-status" class="badge-pill" aria-live="polite">已自動儲存於本機</span>
+          </div>
+
+          <div class="steps-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+            <!-- 髮長單選膠囊 -->
+            <div class="step-card">
+              <span class="step-number">HAIR LENGTH</span>
+              <h3 class="step-title">目前髮長</h3>
+              <div class="hero-actions" role="radiogroup" aria-label="選擇目前髮長" id="hair-length-group">
+                <button type="button" class="btn btn-outline hair-option-btn" data-hair-type="length" data-value="短髮" aria-pressed="false">
+                  短髮
+                </button>
+                <button type="button" class="btn btn-primary hair-option-btn" data-hair-type="length" data-value="中長髮" aria-pressed="true">
+                  中長髮
+                </button>
+                <button type="button" class="btn btn-outline hair-option-btn" data-hair-type="length" data-value="長髮" aria-pressed="false">
+                  長髮
+                </button>
+              </div>
+            </div>
+
+            <!-- 髮色單選膠囊 -->
+            <div class="step-card">
+              <span class="step-number">HAIR COLOR</span>
+              <h3 class="step-title">目前髮色</h3>
+              <div class="hero-actions" role="radiogroup" aria-label="選擇目前髮色" id="hair-color-group">
+                <button type="button" class="btn btn-primary hair-option-btn" data-hair-type="color" data-value="深黑棕" aria-pressed="true">
+                  深黑棕
+                </button>
+                <button type="button" class="btn btn-outline hair-option-btn" data-hair-type="color" data-value="奶茶淺棕" aria-pressed="false">
+                  奶茶淺棕
+                </button>
+                <button type="button" class="btn btn-outline hair-option-btn" data-hair-type="color" data-value="特殊漂染" aria-pressed="false">
+                  特殊漂染
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 衣櫃分類篩選列與手繪單品選擇網格 -->
+    <section class="section-block" style="padding-top: 0; padding-bottom: 110px;" aria-labelledby="wardrobe-grid-heading">
+      <div class="container">
+        <div class="section-header" style="margin-bottom: 24px;">
+          <p class="section-eyebrow">STEP 01 · SELECT ITEMS</p>
+          <h2 id="wardrobe-grid-heading" class="section-title">勾選你衣櫃裡的日系單品</h2>
+        </div>
+
+        <!-- 5 大分類頁籤 -->
+        <div class="hero-actions" style="justify-content: center; margin-bottom: 28px;" role="tablist" aria-label="衣櫃單品分類篩選" id="wardrobe-category-tabs">
+          <button type="button" class="btn btn-primary category-tab-btn active" role="tab" aria-selected="true" data-category="all">
+            全部 (18)
+          </button>
+          <button type="button" class="btn btn-outline category-tab-btn" role="tab" aria-selected="false" data-category="top">
+            上衣 (5)
+          </button>
+          <button type="button" class="btn btn-outline category-tab-btn" role="tab" aria-selected="false" data-category="bottom">
+            下身／連身 (5)
+          </button>
+          <button type="button" class="btn btn-outline category-tab-btn" role="tab" aria-selected="false" data-category="outer">
+            外套 (4)
+          </button>
+          <button type="button" class="btn btn-outline category-tab-btn" role="tab" aria-selected="false" data-category="accessory">
+            鞋包配件 (4)
+          </button>
+        </div>
+
+        <!-- 手繪單品選擇網格（共 18 件預設單品，覆蓋全部 18 張單品圖檔） -->
+        <div class="steps-grid" id="wardrobe-grid" style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));">
+          <!-- 上衣類 (5 件) -->
+          <article class="mini-item-card wardrobe-item-card" data-item-id="top-ribbon-blouse" data-category="top" tabindex="0" role="checkbox" aria-checked="false">
+            <span class="mini-item-part">上衣 · 四季百搭</span>
+            <img
+              src="img/item-top-ribbon-blouse.png"
+              alt="手繪日系米白色蝴蝶結雪紡襯衫插畫"
+              class="mini-item-thumb"
+              width="150"
+              height="150"
+            >
+            <div class="mini-item-info">
+              <h3 class="mini-item-name">蝴蝶結雪紡襯衫</h3>
+              <span class="badge-pill wardrobe-check-badge">＋ 點擊加入衣櫃</span>
+            </div>
+          </article>
+
+          <article class="mini-item-card wardrobe-item-card" data-item-id="top-knit-sweater" data-category="top" tabindex="0" role="checkbox" aria-checked="false">
+            <span class="mini-item-part">上衣 · 秋冬保暖</span>
+            <img
+              src="img/item-top-knit-sweater.png"
+              alt="手繪日系燕麥色圓領素色針織毛衣插畫"
+              class="mini-item-thumb"
+              width="150"
+              height="150"
+            >
+            <div class="mini-item-info">
+              <h3 class="mini-item-name">素色圓領針織衫</h3>
+              <span class="badge-pill wardrobe-check-badge">＋ 點擊加入衣櫃</span>
+            </div>
+          </article>
+
+          <article class="mini-item-card wardrobe-item-card" data-item-id="top-cropped-tee" data-category="top" tabindex="0" role="checkbox" aria-checked="false">
+            <span class="mini-item-part">上衣 · 炎熱清爽</span>
+            <img
+              src="img/item-top-cropped-tee.png"
+              alt="手繪日系澀谷風短版修身羅紋短袖上衣插畫"
+              class="mini-item-thumb"
+              width="150"
+              height="150"
+            >
+            <div class="mini-item-info">
+              <h3 class="mini-item-name">短版修身短袖 T</h3>
+              <span class="badge-pill wardrobe-check-badge">＋ 點擊加入衣櫃</span>
+            </div>
+          </article>
+
+          <article class="mini-item-card wardrobe-item-card" data-item-id="top-vintage-sweatshirt" data-category="top" tabindex="0" role="checkbox" aria-checked="false">
+            <span class="mini-item-part">上衣 · 微涼休閒</span>
+            <img
+              src="img/item-top-vintage-sweatshirt.png"
+              alt="手繪日系美式復古印花寬鬆大學T插畫"
+              class="mini-item-thumb"
+              width="150"
+              height="150"
+            >
+            <div class="mini-item-info">
+              <h3 class="mini-item-name">復古印花大學 T</h3>
+              <span class="badge-pill wardrobe-check-badge">＋ 點擊加入衣櫃</span>
+            </div>
+          </article>
+
+          <article class="mini-item-card wardrobe-item-card" data-item-id="top-lace-blouse" data-category="top" tabindex="0" role="checkbox" aria-checked="false">
+            <span class="mini-item-part">上衣 · 甜酷約會</span>
+            <img
+              src="img/item-top-lace-blouse.png"
+              alt="手繪日系甜酷風黑色蕾絲領結襯衫插畫"
+              class="mini-item-thumb"
+              width="150"
+              height="150"
+            >
+            <div class="mini-item-info">
+              <h3 class="mini-item-name">蕾絲領結襯衫</h3>
+              <span class="badge-pill wardrobe-check-badge">＋ 點擊加入衣櫃</span>
+            </div>
+          </article>
+
+          <!-- 下身／連身類 (5 件) -->
+          <article class="mini-item-card wardrobe-item-card" data-item-id="btm-pleated-mini" data-category="bottom" tabindex="0" role="checkbox" aria-checked="false">
+            <span class="mini-item-part">下身 · 學院百褶</span>
+            <img
+              src="img/item-btm-pleated-mini.png"
+              alt="手繪日系學院風高腰百褶短裙插畫"
+              class="mini-item-thumb"
+              width="150"
+              height="150"
+            >
+            <div class="mini-item-info">
+              <h3 class="mini-item-name">格紋百褶短裙</h3>
+              <span class="badge-pill wardrobe-check-badge">＋ 點擊加入衣櫃</span>
+            </div>
+          </article>
+
+          <article class="mini-item-card wardrobe-item-card" data-item-id="btm-wide-trousers" data-category="bottom" tabindex="0" role="checkbox" aria-checked="false">
+            <span class="mini-item-part">下身 · 四季百搭</span>
+            <img
+              src="img/item-btm-wide-trousers.png"
+              alt="手繪日系卡其色寬鬆直筒休閒長褲插畫"
+              class="mini-item-thumb"
+              width="150"
+              height="150"
+            >
+            <div class="mini-item-info">
+              <h3 class="mini-item-name">寬鬆直筒長褲</h3>
+              <span class="badge-pill wardrobe-check-badge">＋ 點擊加入衣櫃</span>
+            </div>
+          </article>
+
+          <article class="mini-item-card wardrobe-item-card" data-item-id="btm-suspender-skirt" data-category="bottom" tabindex="0" role="checkbox" aria-checked="false">
+            <span class="mini-item-part">下身 · 地雷甜酷</span>
+            <img
+              src="img/item-btm-suspender-skirt.png"
+              alt="手繪日系高腰雙排扣吊帶百褶短裙插畫"
+              class="mini-item-thumb"
+              width="150"
+              height="150"
+            >
+            <div class="mini-item-info">
+              <h3 class="mini-item-name">高腰吊帶百褶短裙</h3>
+              <span class="badge-pill wardrobe-check-badge">＋ 點擊加入衣櫃</span>
+            </div>
+          </article>
+
+          <article class="mini-item-card wardrobe-item-card" data-item-id="btm-cargo-joggers" data-category="bottom" tabindex="0" role="checkbox" aria-checked="false">
+            <span class="mini-item-part">下身 · 休閒機能</span>
+            <img
+              src="img/item-btm-cargo-joggers.png"
+              alt="手繪日系街頭感多口袋工裝縮口褲插畫"
+              class="mini-item-thumb"
+              width="150"
+              height="150"
+            >
+            <div class="mini-item-info">
+              <h3 class="mini-item-name">工裝縮口長褲</h3>
+              <span class="badge-pill wardrobe-check-badge">＋ 點擊加入衣櫃</span>
+            </div>
+          </article>
+
+          <article class="mini-item-card wardrobe-item-card" data-item-id="btm-floral-mermaid" data-category="bottom" tabindex="0" role="checkbox" aria-checked="false">
+            <span class="mini-item-part">下身 · 溫柔約會</span>
+            <img
+              src="img/item-btm-floral-mermaid.png"
+              alt="手繪日系法式浪漫碎花魚尾長裙插畫"
+              class="mini-item-thumb"
+              width="150"
+              height="150"
+            >
+            <div class="mini-item-info">
+              <h3 class="mini-item-name">碎花魚尾長裙</h3>
+              <span class="badge-pill wardrobe-check-badge">＋ 點擊加入衣櫃</span>
+            </div>
+          </article>
+
+          <!-- 外套類 (4 件) -->
+          <article class="mini-item-card wardrobe-item-card" data-item-id="out-tweed-jacket" data-category="outer" tabindex="0" role="checkbox" aria-checked="false">
+            <span class="mini-item-part">外套 · 氣質千金</span>
+            <img
+              src="img/item-out-tweed-jacket.png"
+              alt="手繪日系千金風滾邊小香風粗花呢短外套插畫"
+              class="mini-item-thumb"
+              width="150"
+              height="150"
+            >
+            <div class="mini-item-info">
+              <h3 class="mini-item-name">小香風粗花呢外套</h3>
+              <span class="badge-pill wardrobe-check-badge">＋ 點擊加入衣櫃</span>
+            </div>
+          </article>
+
+          <article class="mini-item-card wardrobe-item-card" data-item-id="out-trench-coat" data-category="outer" tabindex="0" role="checkbox" aria-checked="false">
+            <span class="mini-item-part">外套 · 防風長版</span>
+            <img
+              src="img/item-out-trench-coat.png"
+              alt="手繪日系簡約風雙排扣卡其長版風衣外套插畫"
+              class="mini-item-thumb"
+              width="150"
+              height="150"
+            >
+            <div class="mini-item-info">
+              <h3 class="mini-item-name">經典長版風衣</h3>
+              <span class="badge-pill wardrobe-check-badge">＋ 點擊加入衣櫃</span>
+            </div>
+          </article>
+
+          <article class="mini-item-card wardrobe-item-card" data-item-id="out-zip-hoodie" data-category="outer" tabindex="0" role="checkbox" aria-checked="false">
+            <span class="mini-item-part">外套 · 隨性街頭</span>
+            <img
+              src="img/item-out-zip-hoodie.png"
+              alt="手繪日系灰色寬鬆拉鍊連帽休閒外套插畫"
+              class="mini-item-thumb"
+              width="150"
+              height="150"
+            >
+            <div class="mini-item-info">
+              <h3 class="mini-item-name">寬鬆拉鍊連帽外套</h3>
+              <span class="badge-pill wardrobe-check-badge">＋ 點擊加入衣櫃</span>
+            </div>
+          </article>
+
+          <article class="mini-item-card wardrobe-item-card" data-item-id="out-knit-cardigan" data-category="outer" tabindex="0" role="checkbox" aria-checked="false">
+            <span class="mini-item-part">外套 · 軟糯層次</span>
+            <img
+              src="img/item-out-knit-cardigan.png"
+              alt="手繪日系溫柔奶油色軟糯針織開襟衫插畫"
+              class="mini-item-thumb"
+              width="150"
+              height="150"
+            >
+            <div class="mini-item-info">
+              <h3 class="mini-item-name">軟糯針織開襟衫</h3>
+              <span class="badge-pill wardrobe-check-badge">＋ 點擊加入衣櫃</span>
+            </div>
+          </article>
+
+          <!-- 鞋包配件類 (4 件) -->
+          <article class="mini-item-card wardrobe-item-card" data-item-id="acc-platform-maryjane" data-category="accessory" tabindex="0" role="checkbox" aria-checked="false">
+            <span class="mini-item-part">配件 · 甜美增高</span>
+            <img
+              src="img/item-acc-platform-maryjane.png"
+              alt="手繪日系亮面厚底瑪莉珍皮鞋插畫"
+              class="mini-item-thumb"
+              width="150"
+              height="150"
+            >
+            <div class="mini-item-info">
+              <h3 class="mini-item-name">厚底瑪莉珍鞋</h3>
+              <span class="badge-pill wardrobe-check-badge">＋ 點擊加入衣櫃</span>
+            </div>
+          </article>
+
+          <article class="mini-item-card wardrobe-item-card" data-item-id="acc-canvas-tote" data-category="accessory" tabindex="0" role="checkbox" aria-checked="false">
+            <span class="mini-item-part">配件 · 上課通勤</span>
+            <img
+              src="img/item-acc-canvas-tote.png"
+              alt="手繪日系文青風大容量帆布托特包插畫"
+              class="mini-item-thumb"
+              width="150"
+              height="150"
+            >
+            <div class="mini-item-info">
+              <h3 class="mini-item-name">大容量帆布托特包</h3>
+              <span class="badge-pill wardrobe-check-badge">＋ 點擊加入衣櫃</span>
+            </div>
+          </article>
+
+          <article class="mini-item-card wardrobe-item-card" data-item-id="acc-platform-boots" data-category="accessory" tabindex="0" role="checkbox" aria-checked="false">
+            <span class="mini-item-part">配件 · 辣妹比例</span>
+            <img
+              src="img/item-acc-platform-boots.png"
+              alt="手繪日系個性厚底綁帶短靴插畫"
+              class="mini-item-thumb"
+              width="150"
+              height="150"
+            >
+            <div class="mini-item-info">
+              <h3 class="mini-item-name">厚底綁帶短靴</h3>
+              <span class="badge-pill wardrobe-check-badge">＋ 點擊加入衣櫃</span>
+            </div>
+          </article>
+
+          <article class="mini-item-card wardrobe-item-card" data-item-id="acc-beret-bag" data-category="accessory" tabindex="0" role="checkbox" aria-checked="false">
+            <span class="mini-item-part">配件 · 約會精緻</span>
+            <img
+              src="img/item-acc-beret-bag.png"
+              alt="手繪日系羊毛貝蕾帽與精緻小肩背包組合插畫"
+              class="mini-item-thumb"
+              width="150"
+              height="150"
+            >
+            <div class="mini-item-info">
+              <h3 class="mini-item-name">貝蕾帽與小肩包</h3>
+              <span class="badge-pill wardrobe-check-badge">＋ 點擊加入衣櫃</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 底部固定浮動狀態列 (Sticky Wardrobe Bar) -->
+    <aside
+      aria-label="衣櫃已選單品統計列"
+      style="position: fixed; bottom: 0; left: 0; right: 0; z-index: 900; background-color: var(--bg-card); border-top: var(--border-thick); padding: 12px 0;"
+    >
+      <div class="container" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span class="badge-pill" style="background-color: var(--bg-tag);">👗 我的衣櫃</span>
+          <p style="font-weight: 800; font-size: 1rem;">
+            已勾選 <span id="selected-wardrobe-count" style="color: var(--color-accent); font-family: var(--font-display); font-size: 1.25rem;">0</span> 件單品
+          </p>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <button type="button" id="clear-wardrobe-btn" class="btn btn-outline" style="padding: 8px 14px; font-size: 0.9rem;">
+            清空重選
+          </button>
+          <a href="services.html" class="btn btn-primary" style="padding: 10px 20px;">
+            下一步：挑選風格 →
+          </a>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- 全站共用頁尾 -->
+  <footer class="site-footer" style="padding-bottom: 84px;">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">🎀 今天穿什麼｜WHAT TO WEAR JP</p>
+        <p class="footer-tagline">專為日系穿搭愛好者設計的一衣多穿決策手帳</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="頁尾快速導覽">
+        <a href="index.html">首頁</a>
+        <a href="team.html">你衣櫃有什麼</a>
+        <a href="services.html">想要什麼風格</a>
+        <a href="contact.html">幫你穿搭</a>
+      </nav>
+
+      <p class="footer-copy">© 2026 今天穿什麼 What To Wear JP. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

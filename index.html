@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="今天穿什麼｜專為日系穿搭打造的每日決策工具，結合你的衣櫃單品、7 大日系風格與當日氣溫，3 步驟解決出門前的穿搭煩惱！">
+  <title>今天穿什麼｜日系穿搭決策官網</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 全站共用頂部導覽列 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="今天穿什麼 首頁">
+        <img
+          src="img/logo-mark.png"
+          alt="今天穿什麼手繪小衣架與蝴蝶結品牌標誌"
+          class="brand-logo-icon"
+          width="42"
+          height="42"
+        >
+        <span class="brand-text-group">
+          <span>今天穿什麼</span>
+          <span class="brand-sub">WHAT TO WEAR JP</span>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        id="hamburger-btn"
+        class="hamburger-btn"
+        aria-label="開啟或關閉主導覽選單"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="主要導覽列">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link active" aria-current="page">首頁</a></li>
+          <li><a href="team.html" class="nav-link">你衣櫃有什麼</a></li>
+          <li><a href="services.html" class="nav-link">想要什麼風格</a></li>
+          <li><a href="contact.html" class="nav-link">幫你穿搭</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 首屏主視覺區 (Hero Section) -->
+    <section class="hero-section" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-content">
+            <span class="badge-pill hero-tag">✨ 每日出門前 30 秒穿搭小幫手</span>
+            <h1 id="hero-heading" class="hero-title">
+              別再對著衣櫃發呆！<br>
+              今天來點<span class="highlight">日系可愛</span>吧
+            </h1>
+            <p class="hero-desc">
+              免註冊登入！只需勾選你衣櫃裡的單品與常駐髮型，挑選 7 大日系風格並輸入今日氣溫，立刻幫你配出不重複的雜誌感日常與約會造型。
+            </p>
+            <div class="hero-actions">
+              <a href="team.html" class="btn btn-primary">整理我的衣櫃 →</a>
+              <a href="contact.html" id="hero-random-btn" class="btn btn-secondary">🎲 懶人一鍵隨機穿</a>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <img
+              src="img/hero-illustration.png"
+              alt="日系女孩站在手繪衣櫃與鏡子前挑選蝴蝶結襯衫與百褶裙的插畫主視覺"
+              width="340"
+              height="340"
+            >
+            <span class="hero-sticker-note">Kawaii Daily Lookbook 🎀</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 三步驟使用引導區 (How It Works Section) -->
+    <section class="section-block" aria-labelledby="steps-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">HOW IT WORKS</p>
+          <h2 id="steps-heading" class="section-title">簡單 3 步驟，搞定今日日系造型</h2>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-number">STEP 01</span>
+            <h3 class="step-title">勾選衣櫃手繪單品與髮型</h3>
+            <p class="step-desc">
+              前往「你衣櫃有什麼」，設定你的髮長與髮色，點選衣櫃裡現有的上衣、下身、外套與鞋包配件，資料自動保存在瀏覽器中。
+            </p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-number">STEP 02</span>
+            <h3 class="step-title">挑選 7 大日系風格</h3>
+            <p class="step-desc">
+              瀏覽「想要什麼風格」圖鑑，從日系千金、日系簡約、澀谷辣妹、日系古著到地雷系與約會風，選定今天想展現的氛圍。
+            </p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-number">STEP 03</span>
+            <h3 class="step-title">設定今日氣溫生成穿搭卡</h3>
+            <p class="step-desc">
+              在「幫你穿搭」選擇天氣冷暖與髮型意願，系統優先搭配你的衣櫃單品（缺件自動補齊推薦款），並附上專屬髮型建議！
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 懶人隨機穿搭預覽區 (Random Inspiration Preview Section) -->
+    <section class="section-block" aria-labelledby="inspiration-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">DAILY INSPIRATION</p>
+          <h2 id="inspiration-heading" class="section-title">今日靈感抽卡機</h2>
+        </div>
+
+        <div class="inspiration-box">
+          <div class="inspiration-topbar">
+            <div class="inspiration-style-info">
+              <span id="insp-style-badge" class="badge-pill">日系千金風 Ojou-sama</span>
+              <span id="insp-temp-badge" class="badge-pill">舒適 20–27°C</span>
+            </div>
+            <button type="button" id="shuffle-inspiration-btn" class="btn btn-outline">
+              🔄 換一組靈感
+            </button>
+          </div>
+
+          <div class="inspiration-items-grid">
+            <article class="mini-item-card">
+              <img
+                id="insp-top-img"
+                src="img/item-top-ribbon-blouse.png"
+                alt="手繪日系米白色蝴蝶結雪紡襯衫插畫"
+                class="mini-item-thumb"
+                width="150"
+                height="150"
+              >
+              <div class="mini-item-info">
+                <span class="mini-item-part">上衣 TOP</span>
+                <h3 id="insp-top-name" class="mini-item-name">蝴蝶結雪紡襯衫</h3>
+              </div>
+            </article>
+
+            <article class="mini-item-card">
+              <img
+                id="insp-btm-img"
+                src="img/item-btm-pleated-mini.png"
+                alt="手繪日系學院風高腰百褶短裙插畫"
+                class="mini-item-thumb"
+                width="150"
+                height="150"
+              >
+              <div class="mini-item-info">
+                <span class="mini-item-part">下身 BOTTOM</span>
+                <h3 id="insp-btm-name" class="mini-item-name">格紋百褶短裙</h3>
+              </div>
+            </article>
+
+            <article class="mini-item-card">
+              <img
+                id="insp-acc-img"
+                src="img/item-acc-platform-maryjane.png"
+                alt="手繪日系亮面厚底瑪莉珍皮鞋插畫"
+                class="mini-item-thumb"
+                width="150"
+                height="150"
+              >
+              <div class="mini-item-info">
+                <span class="mini-item-part">鞋包配件 ACC</span>
+                <h3 id="insp-acc-name" class="mini-item-name">厚底瑪莉珍鞋</h3>
+              </div>
+            </article>
+          </div>
+
+          <div class="inspiration-footer">
+            <a href="contact.html" id="apply-inspiration-btn" class="btn btn-primary">
+              ✨ 用這套風格去微調
+            </a>
+            <a href="services.html" class="btn btn-outline">
+              瀏覽全部 7 大日系風格
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 全站共用頁尾 -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">🎀 今天穿什麼｜WHAT TO WEAR JP</p>
+        <p class="footer-tagline">專為日系穿搭愛好者設計的一衣多穿決策手帳</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="頁尾快速導覽">
+        <a href="index.html">首頁</a>
+        <a href="team.html">你衣櫃有什麼</a>
+        <a href="services.html">想要什麼風格</a>
+        <a href="contact.html">幫你穿搭</a>
+      </nav>
+
+      <p class="footer-copy">© 2026 今天穿什麼 What To Wear JP. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
