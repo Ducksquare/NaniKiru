@@ -459,7 +459,7 @@ main {
 }
 
 /* ==========================================================================
-   首頁 懶人隨機穿搭預覽區 (Random Inspiration Preview)
+   首頁 懶人隨機穿搭預覽區 & 衣櫃單品卡片樣式
    ========================================================================== */
 .inspiration-box {
   background-color: var(--bg-card);
@@ -505,6 +505,48 @@ main {
   flex-direction: column;
   align-items: center;
   gap: 10px;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.mini-item-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+/* 衣櫃單品互動卡片（team.html 勾選狀態） */
+.wardrobe-item-card {
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+}
+
+.wardrobe-item-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--color-ink);
+  background-color: var(--bg-card);
+}
+
+.wardrobe-item-card:focus-visible {
+  outline: 3px dashed var(--color-accent);
+  outline-offset: 3px;
+}
+
+.wardrobe-item-card.is-selected {
+  background-color: #FFF0F4;
+  border-color: var(--color-accent);
+  box-shadow: 4px 4px 0 var(--color-accent);
+}
+
+.wardrobe-item-card.is-selected .wardrobe-check-badge {
+  background-color: var(--color-accent);
+  color: #FFFFFF;
+}
+
+.wardrobe-item-card[hidden] {
+  display: none !important;
 }
 
 .mini-item-part {
@@ -656,6 +698,22 @@ main {
   .steps-grid {
     grid-template-columns: 1fr;
     gap: 16px;
+  }
+
+  /* 手機版衣櫃單品網格保持 2 欄卡片網格，方便單手拇指點擊 */
+  #wardrobe-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px;
+  }
+
+  #wardrobe-grid .wardrobe-item-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 12px 10px;
+  }
+
+  #wardrobe-grid .mini-item-info {
+    align-items: center;
   }
 
   .inspiration-box {
